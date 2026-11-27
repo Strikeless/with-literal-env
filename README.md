@@ -1,6 +1,8 @@
 # with-literal-env
 A small Rust crate providing an attribute macro for including a compile-time environment variable evaluated at the site of the attribute as a string literal.
 
+(crates.io)[https://crates.io/crates/with-literal-env] | (docs.rs)[https://docs.rs/with-literal-env]
+
 ## Comparison to `env!()`
 Under most circumstances, `with_literal_env` and Rust's own `env!()` behave similarly, though there is a use-case where they differ significantly:
 When `env!()` is inserted into the body of a declarative macro, it is evaluated when the macro is expanded (i.e. at the site of the macro being used), this is fundamental to how declarative macros work. `with_literal_env` looks up the environment variable directly at the site where it is inserted.
