@@ -42,4 +42,12 @@ name = "with-literal-env"
 version = "0.1.0"
 dependencies = [
  "syn",
+ "with-literal-env-test-helper",
+]
+
+[[package]]
+name = "with-literal-env-test-helper"
+version = "0.0.0"
+dependencies = [
+ "with-literal-env",
 ]

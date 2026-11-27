@@ -41,6 +41,55 @@ impl syn::parse::Parse for WithLiteralEnvArgs {
     }
 }
 
+/// Substitutes every occurrence of an identifier within the annotated item with the value of a compile-time
+/// environment variable as a string literal. The environment variable is looked up where the attribute is placed.
+///
+/// By default, the identifier substituted is the name of the environment variable itself:
+/// ```
+/// use with_literal_env::with_literal_env;
+///
+/// #[with_literal_env("CARGO_PKG_NAME")]
+/// const NAME: &str = CARGO_PKG_NAME;
+///
+/// assert_eq!(NAME, env!("CARGO_PKG_NAME"));
+/// ```
+///
+/// A different identifier can be given with `as`, which is required if the name of the environment variable is not
+/// a valid identifier:
+/// ```
+/// use with_literal_env::with_literal_env;
+///
+/// #[with_literal_env("CARGO_PKG_VERSION" as VERSION)]
+/// const PKG_VERSION: &str = VERSION;
+///
+/// assert_eq!(PKG_VERSION, env!("CARGO_PKG_VERSION"));
+/// ```
+///
+/// # Compile errors
+/// The environment variable must be set:
+/// ```compile_fail
+/// use with_literal_env::with_literal_env;
+///
+/// #[with_literal_env("SURELY_THIS_IS_NOT_SET")]
+/// const VALUE: &str = SURELY_THIS_IS_NOT_SET;
+/// ```
+///
+/// An environment variable whose name is not a valid identifier must be given an identifier with `as`:
+/// ```compile_fail
+/// use with_literal_env::with_literal_env;
+///
+/// // Set for this crate's tests in .cargo/config.toml, so this fails only because of the missing `as`.
+/// #[with_literal_env("WLE-TEST-NOT-AN-IDENT")]
+/// const VALUE: &str = value;
+/// ```
+///
+/// Nothing other than the name and an optional `as` identifier is accepted:
+/// ```compile_fail
+/// use with_literal_env::with_literal_env;
+///
+/// #[with_literal_env("CARGO_PKG_NAME" extra)]
+/// const NAME: &str = CARGO_PKG_NAME;
+/// ```
 #[proc_macro_attribute]
 pub fn with_literal_env(args: TokenStream, item: TokenStream) -> TokenStream {
     let args: WithLiteralEnvArgs = syn::parse_macro_input!(args);

@@ -1,0 +1,8 @@
+[package]
+name = "with-literal-env-test-helper"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+with-literal-env = { path = "../.." }

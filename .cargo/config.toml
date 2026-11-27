@@ -1,0 +1,6 @@
+# Environment variables used by the test suite only.
+[env]
+WLE_TEST_PLAIN = "plain value"
+WLE_TEST_SPECIAL = "quote \" backslash \\ newline \n tab \t unicode ä 🦀"
+WLE_TEST_EMPTY = ""
+"WLE-TEST-NOT-AN-IDENT" = "value"
