@@ -16,7 +16,6 @@ syn = "3"
 nightly = []
 
 [workspace]
-# Test-only crates. The cross-crate tests live in their own consumer crate rather than as dev-dependencies of this
-# crate, as a dev-dependency on a crate depending on this one forms a cycle that rust-analyzer can not resolve.
-members = ["tests/origin-crate", "tests/cross-crate"]
-default-members = [".", "tests/origin-crate", "tests/cross-crate"]
+# tests/origin-crate and tests/cross-crate work in tandem to properly test the evaluation site for environment variables.
+# They are only included so that `cargo test` at the project root runs these tests as well.
+members = [".", "tests/origin-crate", "tests/cross-crate"]
