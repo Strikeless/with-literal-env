@@ -9,3 +9,8 @@ proc-macro = true
 
 [dependencies]
 syn = "3"
+
+[features]
+# Requires a nightly compiler. Uses `proc_macro::tracked::env_var` so that Cargo rebuilds
+# the crate using the attribute when the value of the referenced environment variable changes.
+nightly = []

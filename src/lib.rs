@@ -1,3 +1,5 @@
+#![cfg_attr(feature = "nightly", feature(proc_macro_tracked_env))]
+
 use std::env;
 
 use proc_macro::{Group, Literal, TokenStream, TokenTree};
@@ -44,7 +46,7 @@ pub fn with_literal_env(args: TokenStream, item: TokenStream) -> TokenStream {
     let args: WithLiteralEnvArgs = syn::parse_macro_input!(args);
 
     let env_name = args.name.value();
-    let env_value = match env::var(&env_name) {
+    let env_value = match read_env_var(&env_name) {
         Ok(env_value) => env_value,
         Err(env::VarError::NotPresent) => {
             panic!(r#"Environment variable "{}" is not set"#, env_name)
@@ -62,6 +64,16 @@ pub fn with_literal_env(args: TokenStream, item: TokenStream) -> TokenStream {
         &args.identifier().to_string(),
         &TokenTree::Literal(Literal::string(&env_value)),
     )
+}
+
+/// Reads an environment variable, registering it as a build dependency when the `nightly` feature is enabled
+/// so that the build system knows to rebuild when its value changes.
+fn read_env_var(name: &str) -> Result<String, env::VarError> {
+    #[cfg(feature = "nightly")]
+    return proc_macro::tracked::env_var(name);
+
+    #[cfg(not(feature = "nightly"))]
+    return env::var(name);
 }
 
 fn substitute_ident_with(item: TokenStream, from_ident_value: &str, to: &TokenTree) -> TokenStream {

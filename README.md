@@ -36,6 +36,17 @@ const EXAMPLE_QUERY_FROM_FOO: &'static str = foo::include_query!("get_all_exampl
 SELECT * FROM Examples;
 ```
 
+## Rebuilding when environment variables change
+On stable Rust, Cargo does not know that `with_literal_env` read an environment variable, so changing a custom variable's value will not by itself trigger a rebuild. `CARGO_*` variables are unaffected, since they only change along with `Cargo.toml`.
+
+On a nightly compiler, enable the `nightly` feature to have the variable tracked as a build dependency (via `proc_macro::tracked::env_var`), so a changed value triggers a rebuild. On stable, you can achieve the same with a build script in the crate using the attribute:
+```rs
+// build.rs
+fn main() {
+    println!("cargo:rerun-if-env-changed=MY_VAR");
+}
+```
+
 ## License
 This project, including any associated files or copyrightable material, is dual-licensed under the MIT license or the Apache-2.0 license.
 You may choose either one of them as you prefer.
