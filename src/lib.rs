@@ -119,10 +119,14 @@ pub fn with_literal_env(args: TokenStream, item: TokenStream) -> TokenStream {
 /// so that the build system knows to rebuild when its value changes.
 fn read_env_var(name: &str) -> Result<String, env::VarError> {
     #[cfg(feature = "nightly")]
-    return proc_macro::tracked::env_var(name);
+    {
+        proc_macro::tracked::env_var(name)
+    }
 
     #[cfg(not(feature = "nightly"))]
-    return env::var(name);
+    {
+        env::var(name)
+    }
 }
 
 fn substitute_ident_with(item: TokenStream, from_ident_value: &str, to: &TokenTree) -> TokenStream {

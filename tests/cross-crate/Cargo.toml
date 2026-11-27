@@ -1,0 +1,8 @@
+[package]
+name = "with-literal-env-test-cross-crate"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+with-literal-env-test-origin-crate = { path = "../origin-crate" }
