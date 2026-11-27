@@ -11,14 +11,14 @@ An example real-world-adjacent use case for `with_literal_env`, where `env!()` d
 ```rs
 // crates/foo/lib.rs:
 #[macro_export]
-#[with_literal_env("CARGO_PKG_MANIFEST_DIR")]
+#[with_literal_env("CARGO_MANIFEST_DIR")]
 macro_rules! include_query {
     ($relative_query_path:literal) => {
         include_str!(
             concat!(
                 // Filled in as "crates/foo" by with_literal_env.
-                // If you instead used `env!("CARGO_PKG_MANIFEST_DIR")`, this would be filled as "crates/bar" when expanded/used in the bar crate.
-                CARGO_PKG_MANIFEST_DIR,
+                // If you instead used `env!("CARGO_MANIFEST_DIR")`, this would be filled as "crates/bar" when expanded/used in the bar crate.
+                CARGO_MANIFEST_DIR,
                 "/queries/",
                 $relative_query_path,
             )

@@ -14,7 +14,10 @@ impl WithLiteralEnvArgs {
             Some(alias) => alias.clone(),
             None => match syn::parse_str::<Ident>(&self.name.value()) {
                 Ok(name_as_ident) => name_as_ident,
-                Err(..) => panic!(),
+                Err(..) => panic!(
+                    r#"Environment variable key "{}" can not be used as an identifier; Specify an identifier for the value explicitly using the syntax #[with_literal_env("ENV_VAR_KEY" as env_var)]"#,
+                    self.name.value()
+                ),
             },
         }
     }
