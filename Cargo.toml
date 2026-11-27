@@ -1,10 +1,9 @@
 [package]
 name = "with-literal-env"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "Provides an attribute macro for including a compile-time environment variable evaluated at the site of the attribute as a string literal"
-homepage = "https://github.com/Strikeless/with-literal-env"
 repository = "https://github.com/Strikeless/with-literal-env"
 
 [lib]
